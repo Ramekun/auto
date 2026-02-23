@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>仕入れ・販売管理アプリ</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>仕入れ・販売管理アプリ</h1>
+
+    <!-- タブ切替 -->
+    <div class="tabs">
+      <button class="tabBtn active" data-tab="purchaseTab">仕入れ管理</button>
+      <button class="tabBtn" data-tab="summaryTab">集計</button>
+    </div>
+
+    <!-- 仕入れ管理タブ -->
+    <div id="purchaseTab" class="tabContent active">
+      <h2>仕入れ入力</h2>
+      <div class="formRow">
+        <label>日付</label>
+        <input type="date" id="purchaseDate">
+        <label>タイトル</label>
+        <input type="text" id="title">
+        <label>ジャンル</label>
+        <select id="genre">
+          <option value="カード類">カード類</option>
+          <option value="小型家電">小型家電</option>
+          <option value="その他">その他</option>
+        </select>
+      </div>
+      <div class="formRow">
+        <label>仕入れ額</label>
+        <input type="number" id="cost" min="0" placeholder="0">
+        <label>売却額</label>
+        <input type="number" id="sale" min="0" placeholder="0">
+        <label>送料</label>
+        <input type="number" id="shipping" min="0" placeholder="0">
+        <label>手数料10%</label>
+        <input type="checkbox" id="feeCheck">
+      </div>
+      <button id="addItem">追加 / 更新</button>
+
+      <h3>売上未確定リスト</h3>
+      <label>ジャンルで絞り込み
+        <select id="filterGenre">
+          <option value="all">すべて</option>
+          <option value="カード類">カード類</option>
+          <option value="小型家電">小型家電</option>
+          <option value="その他">その他</option>
+        </select>
+      </label>
+      <table id="pendingList">
+        <thead>
+          <tr>
+            <th>日付</th><th>タイトル</th><th>ジャンル</th><th>仕入れ額</th>
+            <th>売却額</th><th>手数料</th><th>送料</th><th>利益</th><th>削除</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+
+      <h3>売上確定リスト</h3>
+      <label>ジャンルで絞り込み
+        <select id="filterGenreConfirmed">
+          <option value="all">すべて</option>
+          <option value="カード類">カード類</option>
+          <option value="小型家電">小型家電</option>
+          <option value="その他">その他</option>
+        </select>
+      </label>
+      <table id="confirmedList">
+        <thead>
+          <tr>
+            <th>日付</th><th>タイトル</th><th>ジャンル</th><th>仕入れ額</th>
+            <th>売却額</th><th>手数料</th><th>送料</th><th>利益</th><th>削除</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <!-- 集計タブ -->
+    <div id="summaryTab" class="tabContent">
+      <h2>集計</h2>
+      <label>ジャンルで絞り込み
+        <select id="filterGenreSummary">
+          <option value="all">すべて</option>
+          <option value="カード類">カード類</option>
+          <option value="小型家電">小型家電</option>
+          <option value="その他">その他</option>
+        </select>
+      </label>
+      <p id="totalSummary">ジャンル: すべて / 仕入れ合計: 0円 / 利益合計: 0円</p>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
